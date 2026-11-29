@@ -13,12 +13,18 @@ const servicos = [
   { nome: "Hidratação", preco: 25, duracao: 20, categoria: "extras", imagem: "imagens/hidratacao.png" }
 ];
 
-const horarios = [
-  "09:00", "10:00", "11:00", "13:00",
-  "14:00", "15:00", "16:00", "17:00", "18:00"
+const barbeiros = [
+  { nome: "Faraó", frase: "Especialista em degradê e navalhado.", imagem: "imagens/farao.jpg" },
+  { nome: "Max", frase: "Cortes sociais e acabamento perfeito.", imagem: "imagens/max.jpg" },
+  { nome: "Cid", frase: "Mestre da barba com toalha quente.", imagem: "imagens/cid.jpg" },
+  { nome: "Thg", frase: "Dono da casa. Estilo e criatividade.", imagem: "imagens/thg.jpg" }
 ];
 
-// Serviços escolhidos (guardados no navegador)
+const horarios = [
+  "09:00", "10:00", "11:00", "13:00",
+  "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"
+];
+
 let escolhidos = [];
 try {
   escolhidos = JSON.parse(localStorage.getItem("escolhidos")) || [];
@@ -36,12 +42,10 @@ function salvar() {
   } catch (e) { /* sem armazenamento, segue normal */ }
 }
 
-// Cria um card reutilizável para cada serviço
 function criarCard(servico) {
   const card = document.createElement("article");
   card.className = "card";
 
-  // Foto do serviço (se o arquivo não existir, mostra um quadro com tesoura)
   const imagem = document.createElement("img");
   imagem.src = servico.imagem;
   imagem.alt = servico.nome;
@@ -70,13 +74,14 @@ function criarCard(servico) {
     escolhidos.push(servico);
     salvar();
     atualizarAgendamento();
+    botao.textContent = "Adicionado ✓";
+    setTimeout(function () { botao.textContent = "Adicionar"; }, 1000);
   });
 
   card.append(imagem, nome, duracao, preco, botao);
   return card;
 }
 
-// Exibe os cards, filtrando por categoria
 function mostrarServicos(categoria) {
   const lista = document.getElementById("lista-servicos");
   lista.innerHTML = "";
@@ -90,7 +95,58 @@ function mostrarServicos(categoria) {
     });
 }
 
-// Atualiza a lista de escolhidos, o total e o tempo
+document.querySelectorAll(".filtro").forEach(function (botao) {
+  botao.addEventListener("click", function () {
+    document.querySelector(".filtro.ativo").classList.remove("ativo");
+    botao.classList.add("ativo");
+    mostrarServicos(botao.dataset.categoria);
+  });
+});
+
+const selectBarbeiro = document.getElementById("barbeiro");
+
+function mostrarBarbeiros() {
+  const lista = document.getElementById("lista-barbeiros");
+
+  barbeiros.forEach(function (b) {
+
+    const opcao = document.createElement("option");
+    opcao.textContent = b.nome;
+    selectBarbeiro.appendChild(opcao);
+
+    const card = document.createElement("article");
+    card.className = "barbeiro-card";
+
+    const foto = document.createElement("img");
+    foto.src = b.imagem;
+    foto.alt = "Barbeiro " + b.nome;
+    foto.addEventListener("error", function () {
+      const inicial = document.createElement("div");
+      inicial.className = "sem-foto-barbeiro";
+      inicial.textContent = b.nome.charAt(0);
+      foto.replaceWith(inicial);
+    });
+
+    const nome = document.createElement("h3");
+    nome.textContent = b.nome;
+
+    const frase = document.createElement("p");
+    frase.textContent = b.frase;
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.textContent = "Agendar com " + b.nome;
+    botao.addEventListener("click", function () {
+      selectBarbeiro.value = b.nome;
+      atualizarHorarios();
+      document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+    });
+
+    card.append(foto, nome, frase, botao);
+    lista.appendChild(card);
+  });
+}
+
 function atualizarAgendamento() {
   const ul = document.getElementById("lista-escolhidos");
   const resumo = document.getElementById("resumo");
@@ -127,16 +183,6 @@ function atualizarAgendamento() {
   resumo.textContent = "Total: " + formatarPreco(total) + " • Duração: " + minutos + " min";
 }
 
-// Filtros por categoria
-document.querySelectorAll(".filtro").forEach(function (botao) {
-  botao.addEventListener("click", function () {
-    document.querySelector(".filtro.ativo").classList.remove("ativo");
-    botao.classList.add("ativo");
-    mostrarServicos(botao.dataset.categoria);
-  });
-});
-
-// Agendamentos confirmados (guardados no navegador)
 let agendamentos = [];
 try {
   agendamentos = JSON.parse(localStorage.getItem("agendamentos")) || [];
@@ -150,13 +196,12 @@ function salvarAgendamentos() {
   } catch (e) { /* sem armazenamento, segue normal */ }
 }
 
-// Preenche os horários, marcando como ocupados os que já foram reservados
-// para o barbeiro e a data escolhidos
 const selectHorario = document.getElementById("horario");
+const campoData = document.getElementById("data");
 
 function atualizarHorarios() {
-  const barbeiro = document.getElementById("barbeiro").value;
-  const data = document.getElementById("data").value;
+  const barbeiro = selectBarbeiro.value;
+  const data = campoData.value;
   const atual = selectHorario.value;
 
   selectHorario.innerHTML = '<option value="">Escolha...</option>';
@@ -177,80 +222,12 @@ function atualizarHorarios() {
   });
 }
 
-// Não permite escolher datas passadas (usa a data local, não a UTC)
-const campoData = document.getElementById("data");
 const hoje = new Date();
 campoData.min =
   hoje.getFullYear() + "-" +
   String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
   String(hoje.getDate()).padStart(2, "0");
 
-// Confirmação do agendamento
-document.getElementById("form-agendamento").addEventListener("submit", function (evento) {
-  evento.preventDefault();
-  const mensagem = document.getElementById("mensagem");
-
-  if (escolhidos.length === 0) {
-    mensagem.className = "mensagem erro";
-    mensagem.textContent = "Escolha pelo menos um serviço antes de confirmar.";
-    return;
-  }
-
-  const dia = new Date(campoData.value + "T00:00:00");
-  if (dia.getDay() === 0) {
-    mensagem.className = "mensagem erro";
-    mensagem.textContent = "Não abrimos aos domingos. Escolha outra data.";
-    return;
-  }
-
-  const nome = document.getElementById("nome").value;
-  const barbeiro = document.getElementById("barbeiro").value;
-  const horario = selectHorario.value;
-  const pagamento = document.querySelector('input[name="pagamento"]:checked').value;
-  const total = escolhidos.reduce(function (soma, s) { return soma + s.preco; }, 0);
-  const minutos = escolhidos.reduce(function (soma, s) { return soma + s.duracao; }, 0);
-
-  // Evita dois clientes com o mesmo barbeiro, data e horário
-  const ocupado = agendamentos.some(function (a) {
-    return a.barbeiro === barbeiro && a.data === campoData.value && a.horario === horario;
-  });
-  if (ocupado) {
-    mensagem.className = "mensagem erro";
-    mensagem.textContent = "Esse horário já está ocupado para " + barbeiro + ". Escolha outro.";
-    atualizarHorarios();
-    return;
-  }
-
-  agendamentos.push({
-    id: Date.now(),
-    nome: nome,
-    barbeiro: barbeiro,
-    data: campoData.value,
-    horario: horario,
-    pagamento: pagamento,
-    servicos: escolhidos.map(function (s) { return s.nome; }),
-    total: total,
-    minutos: minutos
-  });
-  salvarAgendamentos();
-
-  mensagem.className = "mensagem";
-  mensagem.textContent = "";
-
-  const aviso = document.getElementById("aviso");
-  aviso.className = "mensagem sucesso";
-  aviso.textContent = "Agendamento de " + nome + " confirmado com sucesso!";
-
-  escolhidos = [];
-  salvar();
-  atualizarAgendamento();
-  this.reset();
-  atualizarHorarios();
-  mostrarAgendamentos();
-  mostrarAba("agendamentos");
-});
-
-// Linha "Rótulo: valor" usada nos cards de agendamento
 function criarLinha(rotulo, valor) {
   const p = document.createElement("p");
   const strong = document.createElement("strong");
@@ -259,7 +236,6 @@ function criarLinha(rotulo, valor) {
   return p;
 }
 
-// Mostra a aba "Meus Agendamentos" com todos os agendamentos confirmados
 function mostrarAgendamentos() {
   const lista = document.getElementById("lista-agendamentos");
   lista.innerHTML = "";
@@ -309,27 +285,74 @@ function mostrarAgendamentos() {
     });
 }
 
-// Troca entre as abas
-function mostrarAba(nome) {
-  document.querySelectorAll(".aba").forEach(function (aba) {
-    aba.classList.toggle("escondida", aba.id !== "aba-" + nome);
-  });
-  document.querySelectorAll(".aba-btn").forEach(function (botao) {
-    botao.classList.toggle("ativo", botao.dataset.aba === nome);
-  });
-}
+document.getElementById("form-agendamento").addEventListener("submit", function (evento) {
+  evento.preventDefault();
+  const mensagem = document.getElementById("mensagem");
 
-document.querySelectorAll(".aba-btn").forEach(function (botao) {
-  botao.addEventListener("click", function () {
-    mostrarAba(botao.dataset.aba);
+  if (escolhidos.length === 0) {
+    mensagem.className = "mensagem erro";
+    mensagem.textContent = "Escolha pelo menos um serviço antes de confirmar.";
+    return;
+  }
+
+  const dia = new Date(campoData.value + "T00:00:00");
+  if (dia.getDay() === 0) {
+    mensagem.className = "mensagem erro";
+    mensagem.textContent = "Não abrimos aos domingos. Escolha outra data.";
+    return;
+  }
+
+  const nome = document.getElementById("nome").value;
+  const barbeiro = selectBarbeiro.value;
+  const horario = selectHorario.value;
+  const pagamento = document.querySelector('input[name="pagamento"]:checked').value;
+  const total = escolhidos.reduce(function (soma, s) { return soma + s.preco; }, 0);
+  const minutos = escolhidos.reduce(function (soma, s) { return soma + s.duracao; }, 0);
+
+  const ocupado = agendamentos.some(function (a) {
+    return a.barbeiro === barbeiro && a.data === campoData.value && a.horario === horario;
   });
+  if (ocupado) {
+    mensagem.className = "mensagem erro";
+    mensagem.textContent = "Esse horário já está ocupado para " + barbeiro + ". Escolha outro.";
+    atualizarHorarios();
+    return;
+  }
+
+  agendamentos.push({
+    id: Date.now(),
+    nome: nome,
+    barbeiro: barbeiro,
+    data: campoData.value,
+    horario: horario,
+    pagamento: pagamento,
+    servicos: escolhidos.map(function (s) { return s.nome; }),
+    total: total,
+    minutos: minutos
+  });
+  salvarAgendamentos();
+
+  mensagem.className = "mensagem";
+  mensagem.textContent = "";
+
+  const aviso = document.getElementById("aviso");
+  aviso.className = "mensagem sucesso";
+  aviso.textContent = "Agendamento de " + nome + " confirmado com sucesso!";
+
+  escolhidos = [];
+  salvar();
+  atualizarAgendamento();
+  this.reset();
+  atualizarHorarios();
+  mostrarAgendamentos();
+  document.getElementById("meus-agendamentos").scrollIntoView({ behavior: "smooth" });
 });
 
-// Atualiza os horários ocupados quando muda o barbeiro ou a data
-document.getElementById("barbeiro").addEventListener("change", atualizarHorarios);
+selectBarbeiro.addEventListener("change", atualizarHorarios);
 campoData.addEventListener("change", atualizarHorarios);
 
 mostrarServicos("todos");
+mostrarBarbeiros();
 atualizarAgendamento();
 atualizarHorarios();
 mostrarAgendamentos();

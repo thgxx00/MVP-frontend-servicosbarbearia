@@ -3,43 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ThgBarber</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/app.js" defer></script>
-  
+  <meta name="description" content="ThgBarber - Barbearia. Cortes, barba e muito estilo. Agende seu horário online.">
+  <title>ThgBarber | Vem ficar na régua</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>✂ ThgBarber</h1>
-    <p>Barbearia - Vem ficar na régua</p>
+
+  <header class="topo">
+    <a href="#inicio" class="logo">✂ ThgBarber</a>
+    <nav class="menu">
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#barbeiros">Barbeiros</a>
+      <a href="#depoimentos">Comentários</a>
+      <a href="#contato">Contato</a>
+      <a href="#agendar" class="btn-menu">Agendar agora</a>
+    </nav>
   </header>
 
-  <nav class="abas">
-    <button type="button" class="aba-btn ativo" data-aba="servicos">Serviços</button>
-    <button type="button" class="aba-btn" data-aba="agendamentos">
-      Meus Agendamentos <span id="contador" class="contador">0</span>
-    </button>
-  </nav>
+  <section id="inicio" class="hero">
+    <div class="hero-conteudo">
+      <p class="selo">💈 Barbearia &bull; Tradição e estilo</p>
+      <h1>Vem ficar na <span>régua</span></h1>
+      <p class="hero-texto">
+        Corte, barba e acabamento com quem entende do assunto.
+        Escolha o serviço, o barbeiro e o horário em poucos cliques.
+      </p>
+      <div class="hero-botoes">
+        <a href="#agendar" class="btn btn-ouro">Agendar agora</a>
+        <a href="#servicos" class="btn btn-borda">Ver serviços</a>
+      </div>
+      <ul class="hero-numeros">
+        <li><strong>4</strong> barbeiros</li>
+        <li><strong>12</strong> serviços</li>
+        <li><strong>Seg a Sáb</strong> 9h às 19h</li>
+      </ul>
+    </div>
+  </section>
 
   <main>
 
-    <div id="aba-servicos" class="aba">
-      <section class="catalogo">
-        <h2>Nossos Serviços</h2>
+    <section id="diferenciais" class="secao">
+      <h2>Por que a ThgBarber</h2>
+      <p class="subtitulo">O cuidado que o seu visual merece.</p>
+      <div class="grade-diferenciais">
+        <article class="diferencial">
+          <div class="icone">♨️</div>
+          <h3>Toalha quente</h3>
+          <p>Barba feita com toalha quente para um acabamento mais suave e relaxante.</p>
+        </article>
+        <article class="diferencial">
+          <div class="icone">🪒</div>
+          <h3>Acabamento na navalha</h3>
+          <p>Contornos precisos e linhas bem definidas em cada corte.</p>
+        </article>
+        <article class="diferencial">
+          <div class="icone">📅</div>
+          <h3>Agendamento online</h3>
+          <p>Escolha o barbeiro, a data e o horário sem precisar esperar na fila.</p>
+        </article>
+        <article class="diferencial">
+          <div class="icone">💳</div>
+          <h3>Vários pagamentos</h3>
+          <p>Pix, cartão de crédito, débito ou dinheiro. Você escolhe.</p>
+        </article>
+      </div>
+    </section>
 
-        <div id="filtros" class="filtros">
-          <button type="button" class="filtro ativo" data-categoria="todos">Todos</button>
-          <button type="button" class="filtro" data-categoria="cabelo">Cabelo</button>
-          <button type="button" class="filtro" data-categoria="barba">Barba</button>
-          <button type="button" class="filtro" data-categoria="combo">Combos</button>
-          <button type="button" class="filtro" data-categoria="extras">Extras</button>
-        </div>
+    <section id="servicos" class="secao">
+      <h2>Nossos Serviços</h2>
+      <p class="subtitulo">Clique em "Adicionar" para montar o seu atendimento.</p>
 
-        <div id="lista-servicos"></div>
-      </section>
+      <div id="filtros" class="filtros">
+        <button type="button" class="filtro ativo" data-categoria="todos">Todos</button>
+        <button type="button" class="filtro" data-categoria="cabelo">Cabelo</button>
+        <button type="button" class="filtro" data-categoria="barba">Barba</button>
+        <button type="button" class="filtro" data-categoria="combo">Combos</button>
+        <button type="button" class="filtro" data-categoria="extras">Extras</button>
+      </div>
 
-      <section class="agendamento">
-        <h2>Seu Agendamento</h2>
+      <div id="lista-servicos"></div>
+    </section>
+
+    <section id="barbeiros" class="secao">
+      <h2>Nossos Barbeiros</h2>
+      <p class="subtitulo">Profissionais prontos para cuidar do seu visual.</p>
+      <div id="lista-barbeiros"></div>
+    </section>
+
+    <section id="depoimentos" class="secao">
+      <h2>O que dizem os clientes</h2>
+      <p class="subtitulo">Depoimentos de exemplo para ilustrar a página.</p>
+      <div class="grade-depoimentos">
+        <article class="depoimento">
+          <p class="estrelas">★★★★★</p>
+          <p>"Melhor degradê que já fiz. Atendimento top e horário respeitado."</p>
+          <p class="autor">— Cliente 1</p>
+        </article>
+        <article class="depoimento">
+          <p class="estrelas">★★★★★</p>
+          <p>"A barba com toalha quente é outro nível. Voltarei sempre."</p>
+          <p class="autor">— Cliente 2</p>
+        </article>
+        <article class="depoimento">
+          <p class="estrelas">★★★★★</p>
+          <p>"Agendei pelo site em um minuto e não precisei esperar nada."</p>
+          <p class="autor">— Cliente 3</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="agendar" class="secao">
+      <h2>Agende seu horário</h2>
+      <p class="subtitulo">Escolha os serviços acima e preencha os dados abaixo.</p>
+
+      <div class="agendamento">
+        <h3>Seu Agendamento</h3>
 
         <ul id="lista-escolhidos"></ul>
         <p id="resumo" class="resumo"></p>
@@ -51,10 +130,6 @@
           <label for="barbeiro">Barbeiro</label>
           <select id="barbeiro" required>
             <option value="">Escolha...</option>
-            <option>Faraó</option>
-            <option>Max</option>
-            <option>Cid</option>
-            <option>Thg</option>
           </select>
 
           <label for="data">Data</label>
@@ -90,17 +165,45 @@
         </form>
 
         <p id="mensagem" class="mensagem"></p>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <section id="aba-agendamentos" class="aba escondida">
-      <h2>Meus Agendamentos</h2>
+    <section id="meus-agendamentos" class="secao">
+      <h2>Meus Agendamentos <span id="contador" class="contador">0</span></h2>
       <p id="aviso" class="mensagem"></p>
       <p id="sem-agendamentos" class="vazio">
-        Você ainda não tem agendamentos. Escolha um serviço na aba "Serviços".
+        Você ainda não tem agendamentos? Escolha um serviço e preencha o formulário acima.
       </p>
       <div id="lista-agendamentos"></div>
     </section>
+
+    <section id="contato" class="secao">
+      <h2>Venha nos visitar</h2>
+      <p class="subtitulo">Estamos esperando você.</p>
+      <div class="grade-contato">
+        <div class="contato-item">
+          <div class="icone">📍</div>
+          <h3>Endereço</h3>
+          <p>Rua ABC, 120 - Centro<br>Maruim - SE</p>
+        </div>
+        <div class="contato-item">
+          <div class="icone">🕘</div>
+          <h3>Horário</h3>
+          <p>Segunda a sábado<br>9h às 19h</p>
+        </div>
+        <div class="contato-item">
+          <div class="icone">💬</div>
+          <h3>WhatsApp</h3>
+          <p><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">(79) 98150-2031</a></p>
+        </div>
+        <div class="contato-item">
+          <div class="icone">📸</div>
+          <h3>Instagram</h3>
+          <p><a href="https://instagram.com/" target="_blank" rel="noopener">@thgbarber</a></p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>

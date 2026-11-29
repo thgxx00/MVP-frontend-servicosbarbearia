@@ -1,5 +1,5 @@
 const servicos = [
-  { nome: "Corte Social", preco: 25, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-social.png" },
+  { nome: "Corte Social", preco: 25, duracao: 30, categoria: "cabelo", imagem: "imagens/social.png" },
   { nome: "Degradê", preco: 35, duracao: 40, categoria: "cabelo", imagem: "imagens/degrade.png" },
   { nome: "Americano", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/americano.png" },
   { nome: "Mullet", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/mullet.png" },
